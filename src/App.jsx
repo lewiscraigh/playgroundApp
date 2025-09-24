@@ -1,9 +1,12 @@
-import { useContext } from 'react';
+import { useContext, useState } from 'react';
 import Toolbar from './components/Toolbar';
 import { useUserContext } from './hooks/useUserContext';
 
 export const App = () => {
   const userContext = useUserContext();
+  
+
+  
 
   const renderLoggedOutState = () => {
     return (
@@ -13,11 +16,15 @@ export const App = () => {
     )
   }
 
+  
+
   const renderLoggedInState = () => {
     return (
       <div>
         <h1>Welcome, {userContext.user.name}!</h1>
         <p>Age: {userContext.user.age}</p>
+        <input onChange={userContext.handleChange}></input>
+        <button onClick={userContext.onSubmit}>Submit</button>
       </div>
     )
   };
